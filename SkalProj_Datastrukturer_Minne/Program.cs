@@ -57,7 +57,6 @@ namespace SkalProj_Datastrukturer_Minne
                 }
             }
         }
-
         /// <summary>
         /// Examines the datastructure List
         /// </summary>
@@ -73,16 +72,20 @@ namespace SkalProj_Datastrukturer_Minne
 
                 if (input == "exit")
                 {
-                    // go back to mainmenu
+                    // Tillbaka till huvudmenyn
                     return;
                 }
+
+                // Kontrollerar om input är tom eller bara mellanslag
                 if (string.IsNullOrWhiteSpace(input))
                 {
                     Console.WriteLine("Please enter a valid text input: ");
                     continue;
                 }
 
+                // Plockar ut första tecknet i inmatningen (+ eller -)
                 char nav = input[0];
+                // Hämtar resten av texten efter första tecknet, dvs namnet som ska läggas till eller tas bort
                 string value = input.Length > 1 ? input.Substring(1) : "";
 
                 switch (nav)
@@ -108,15 +111,20 @@ namespace SkalProj_Datastrukturer_Minne
 
             /* 
             2.När ökar listans kapacitet? (Alltså den underliggande arrayens storlek) 
+            - Listans storlek/kapacitet ökar först när listan behöver mer plats än den har
+
             3.Med hur mycket ökar kapaciteten? 
+            - Dubbelt
+
             4.Varför ökar inte listans kapacitet i samma takt som element läggs till? 
+            - Eftersom då skulle den underliggande arrayen kopieras om hela tiden. Listan växer istället i större block. 
+            
             5.Minskar kapaciteten när element tas bort ur listan? 
+            - Nej, den underliggande arrayen ligger kvar för att undvika allokeringar
+
             6.När är det då fördelaktigt att använda en egendefinierad array istället för en lista?  
+            - När man vet den exakta storleken och man vet om att man inte kommer lägga till eller ta bort element.
             */
-
-
-
-
 
 
             /*
@@ -142,6 +150,54 @@ namespace SkalProj_Datastrukturer_Minne
         /// </summary>
         static void ExamineQueue()
         {
+            Queue<string> queue = new Queue<string>();
+            while (true)
+            {
+
+                Console.WriteLine("Add or delete a person in the queue, type: +<name> or -<name>. To exit, type: exit. ");
+                string input = Console.ReadLine();
+
+                if (input == "exit")
+                {
+                    // Tillbaka till huvudmenyn
+                    return;
+                }
+
+                char nav = input[0];
+                string value = input.Length > 1 ? input.Substring(1).Trim() : ""; // Tar bort mellanslag före och efter namnet
+
+                switch (nav)
+                {
+                    case '+':
+                        queue.Enqueue(value);
+                        Console.WriteLine($"Enqueue: {value}");
+                        break;
+
+                    case '-':
+                        if (queue.Count > 0)
+                        {
+                            string dequeueString = queue.Dequeue();
+                            Console.WriteLine($"Dequeue: {dequeueString}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Empty queue");
+                        }
+                        break;
+                    default:
+                        Console.WriteLine("Start your input with + or -");
+                        break;
+
+                }
+                Console.WriteLine("The queue at Ica: ");
+                foreach (var person in queue) // Skriver ut listan
+                {
+                    Console.Write(person + " " + "|" + " ");
+
+                }
+                Console.WriteLine();
+
+            }
             /*
              * Loop this method untill the user inputs something to exit to main menue.
              * Create a switch with cases to enqueue items or dequeue items
