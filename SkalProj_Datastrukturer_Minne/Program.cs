@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace SkalProj_Datastrukturer_Minne
 {
@@ -62,6 +63,62 @@ namespace SkalProj_Datastrukturer_Minne
         /// </summary>
         static void ExamineList()
         {
+
+            List<string> theList = new List<string>();
+            while (true)
+            {
+
+                Console.WriteLine("To add or delete a name to the list, type: +<name> or -<name>. To exit, type: exit. ");
+                string input = Console.ReadLine();
+
+                if (input == "exit")
+                {
+                    // go back to mainmenu
+                    return;
+                }
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    Console.WriteLine("Please enter a valid text input: ");
+                    continue;
+                }
+
+                char nav = input[0];
+                string value = input.Length > 1 ? input.Substring(1) : "";
+
+                switch (nav)
+                {
+                    case '+':
+                        theList.Add(value);
+                        Console.WriteLine($"Added: {value}");
+                        Console.WriteLine($"Count: {theList.Count}, Capacity: {theList.Capacity}");
+                        break;
+
+                    case '-':
+                        theList.Remove(value);
+                        Console.WriteLine($"Deleted: {value}");
+                        Console.WriteLine($"Count: {theList.Count}, Capacity: {theList.Capacity}");
+                        break;
+                    default:
+                        Console.WriteLine("Start your input with + or -");
+                        break;
+
+                }
+
+            }
+
+            /* 
+            2.När ökar listans kapacitet? (Alltså den underliggande arrayens storlek) 
+            3.Med hur mycket ökar kapaciteten? 
+            4.Varför ökar inte listans kapacitet i samma takt som element läggs till? 
+            5.Minskar kapaciteten när element tas bort ur listan? 
+            6.När är det då fördelaktigt att använda en egendefinierad array istället för en lista?  
+            */
+
+
+
+
+
+
             /*
              * Loop this method untill the user inputs something to exit to main menue.
              * Create a switch statement with cases '+' and '-'
