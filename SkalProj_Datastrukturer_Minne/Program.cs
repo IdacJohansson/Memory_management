@@ -19,6 +19,7 @@ namespace SkalProj_Datastrukturer_Minne
                     + "\n2. Examine a Queue"
                     + "\n3. Examine a Stack"
                     + "\n4. CheckParenthesis"
+                    + "\n5. Reverse Text"
                     + "\n0. Exit the application");
                 char input = ' '; //Creates the character input to be used with the switch-case below.
                 try
@@ -43,6 +44,9 @@ namespace SkalProj_Datastrukturer_Minne
                         break;
                     case '4':
                         CheckParanthesis();
+                        break;
+                    case '5':
+                        ReverseText();
                         break;
                     /*
                      * Extend the menu to include the recursive 
@@ -203,6 +207,8 @@ namespace SkalProj_Datastrukturer_Minne
              * Create a switch with cases to enqueue items or dequeue items
              * Make sure to look at the queue after Enqueueing and Dequeueing to see how it behaves
             */
+
+            // ReverseText-metod
         }
 
         /// <summary>
@@ -210,11 +216,78 @@ namespace SkalProj_Datastrukturer_Minne
         /// </summary>
         static void ExamineStack()
         {
+            Stack<string> stack = new Stack<string>();
+
+            while (true)
+            {
+                Console.WriteLine("Push or Pop a person in the stack, type: +<name> or -<name>. To exit, type: exit. ");
+                string input = Console.ReadLine();
+
+                if (input == "exit")
+                {
+                    // Tillbaka till huvudmenyn
+                    return;
+                }
+
+                char nav = input[0];
+                string value = input.Length > 1 ? input.Substring(1).Trim() : "";
+
+                switch (nav)
+                {
+                    case '+':
+                        stack.Push(value);
+                        Console.WriteLine($"Pushed: {value}");
+                        break;
+
+                    case '-':
+                        if (stack.Count > 0)
+                        {
+                            string popString = stack.Pop();
+                            Console.WriteLine($"Popped: {popString}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Empty stack");
+                        }
+                        break;
+                    default:
+                        Console.WriteLine("Start your input with + or -");
+                        break;
+
+                }
+                Console.WriteLine("The stack at Ica: ");
+                foreach (var person in stack) // Skriver ut listan
+                {
+                    Console.WriteLine(person + " ");
+
+                }
+                Console.WriteLine();
+            }
             /*
              * Loop this method until the user inputs something to exit to main menue.
              * Create a switch with cases to push or pop items
              * Make sure to look at the stack after pushing and and poping to see how it behaves
             */
+        }
+
+        static void ReverseText()
+        {
+            Console.WriteLine("Type in at text: ");
+            string input = Console.ReadLine();
+
+            Stack<char> charStack = new Stack<char>(); // tom stack för char
+
+            foreach (char c in input) // lägger till varje tecken i stacken
+            {
+                charStack.Push(c); // push tecken till stacken
+            }
+            string reversedText = ""; // tom sträng för omvänd text
+            while (charStack.Count > 0) // så länge stacken inte är tom
+            {
+                reversedText += charStack.Pop(); // plocka (pop) tecken från stacken
+            }
+            Console.WriteLine($"Reversed text: {reversedText}");
+
         }
 
         static void CheckParanthesis()
