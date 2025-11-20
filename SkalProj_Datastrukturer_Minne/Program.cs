@@ -14,7 +14,7 @@ namespace SkalProj_Datastrukturer_Minne
 
             while (true)
             {
-                Console.WriteLine("Please navigate through the menu by inputting the number \n(1, 2, 3 ,4, 0) of your choice"
+                Console.WriteLine("Please navigate through the menu by inputting the number \n(1, 2, 3 ,4, 5, 0) of your choice"
                     + "\n1. Examine a List"
                     + "\n2. Examine a Queue"
                     + "\n3. Examine a Stack"
@@ -56,7 +56,7 @@ namespace SkalProj_Datastrukturer_Minne
                         Environment.Exit(0);
                         break;
                     default:
-                        Console.WriteLine("Please enter some valid input (0, 1, 2, 3, 4)");
+                        Console.WriteLine("Please enter some valid input (0, 1, 2, 3, 4, 5)");
                         break;
                 }
             }
@@ -71,7 +71,7 @@ namespace SkalProj_Datastrukturer_Minne
             while (true)
             {
 
-                Console.WriteLine("To add or delete a name to the list, type: +<name> or -<name>. To exit, type: exit. ");
+                Console.WriteLine("To add or delete a name to the list, enter: +<name> or -<name>. To exit, type: exit. ");
                 string input = Console.ReadLine();
 
                 if (input == "exit")
@@ -158,7 +158,7 @@ namespace SkalProj_Datastrukturer_Minne
             while (true)
             {
 
-                Console.WriteLine("Add or delete a person in the queue, type: +<name> or -<name>. To exit, type: exit. ");
+                Console.WriteLine("Add or delete a person in the queue, to add enter: +<name>. To delete enter: -<name>. To exit, type: exit. ");
                 string input = Console.ReadLine();
 
                 if (input == "exit")
@@ -211,6 +211,25 @@ namespace SkalProj_Datastrukturer_Minne
             // ReverseText-metod
         }
 
+        static void ReverseText()
+        {
+            Console.WriteLine("Enter a text of choice: ");
+            string input = Console.ReadLine();
+
+            Stack<char> charStack = new Stack<char>(); // tom stack för char
+
+            foreach (char c in input) // lägger till varje tecken i stacken
+            {
+                charStack.Push(c); // push tecken till stacken
+            }
+            string reversedText = ""; // tom sträng för omvänd text
+            while (charStack.Count > 0) // så länge stacken inte är tom
+            {
+                reversedText += charStack.Pop(); // plocka (pop) tecken från stacken
+            }
+            Console.WriteLine($"Reversed text: {reversedText}");
+        }
+
         /// <summary>
         /// Examines the datastructure Stack
         /// </summary>
@@ -220,12 +239,11 @@ namespace SkalProj_Datastrukturer_Minne
 
             while (true)
             {
-                Console.WriteLine("Push or Pop a person in the stack, type: +<name> or -<name>. To exit, type: exit. ");
+                Console.WriteLine("Push or Pop a person in the stack, to push enter: +<name>, to pop enter: -<name>. To exit, type: exit. ");
                 string input = Console.ReadLine();
 
                 if (input == "exit")
                 {
-                    // Tillbaka till huvudmenyn
                     return;
                 }
 
@@ -270,36 +288,60 @@ namespace SkalProj_Datastrukturer_Minne
             */
         }
 
-        static void ReverseText()
-        {
-            Console.WriteLine("Type in at text: ");
-            string input = Console.ReadLine();
-
-            Stack<char> charStack = new Stack<char>(); // tom stack för char
-
-            foreach (char c in input) // lägger till varje tecken i stacken
-            {
-                charStack.Push(c); // push tecken till stacken
-            }
-            string reversedText = ""; // tom sträng för omvänd text
-            while (charStack.Count > 0) // så länge stacken inte är tom
-            {
-                reversedText += charStack.Pop(); // plocka (pop) tecken från stacken
-            }
-            Console.WriteLine($"Reversed text: {reversedText}");
-
-        }
 
         static void CheckParanthesis()
         {
-            /*
-             * Use this method to check if the paranthesis in a string is Correct or incorrect.
-             * Example of correct: (()), {}, [({})],  List<int> list = new List<int>() { 1, 2, 3, 4 };
-             * Example of incorrect: (()]), [), {[()}],  List<int> list = new List<int>() { 1, 2, 3, 4 );
-             */
+
+            while (true)
+            {
+                Stack<char> stack = new Stack<char>();
+                bool isIncorrect = false;
+
+                Console.WriteLine("Enter paranthesis --> ([{}]) <-- to se if they matches: ");
+                string input = Console.ReadLine();
+
+                foreach (char c in input) // För varj tecken i input strängen --> ([{}])
+                {
+                    if (c == '(' || c == '{' || c == '[') // Om tecknen är..
+                    {
+                        stack.Push(c); // Lägg till tecknet i stacken
+                    }
+                    else if (c == ')' || c == '}' || c == ']') // Om tecknen är..
+                    {
+                        if (stack.Count == 0) // Om stacken är tom
+                        {
+                            isIncorrect = true;
+                            break;
+                        }
+
+                        char lastPop = stack.Pop();
+                        if ((c == ')' && lastPop != '(') ||
+                            (c == '}' && lastPop != '{') ||
+                            (c == ']' && lastPop != '['))
+                        {
+                            isIncorrect = true;
+                            break;
+
+                        }
+                    }
+                }
+
+                if (isIncorrect || stack.Count > 0)
+                {
+                    Console.WriteLine("Incorrect paranthesis");
+                }
+                else
+                {
+                    Console.WriteLine("Correct paranthesis");
+                }
+
+                Console.WriteLine("Do you want to check another paranthesis? (y/n)");
+                string answer = Console.ReadLine();
+                if (answer.ToLower() != "y")
+                    break;
+            }
 
         }
-
     }
 }
 
